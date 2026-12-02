@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexis Hurtado · Ingeniero Informático</title>
+<meta name="description" content="Portafolio interactivo de Alexis Hurtado: TI, infraestructura, ciberseguridad y docencia.">
+<style>
+:root{--bg:#0b1020;--card:#131a30;--tx:#e8ecf8;--mu:#93a0c4;--ac:#4cc9f0;--ac2:#b388ff;--bd:#25305a}
+:root[data-theme=light]{--bg:#f5f7fc;--card:#fff;--tx:#14192e;--mu:#56608a;--ac:#0077b6;--ac2:#6a3fd1;--bd:#d6dcf0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:1rem;align-items:center;padding:.7rem 1.2rem;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+nav b{margin-right:auto}nav a{text-decoration:none;color:var(--mu);font-size:.9rem}nav a:hover{color:var(--ac)}
+button{font:inherit;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;padding:.65rem 1.2rem;border-radius:999px;text-decoration:none;display:inline-block}
+.btn.o{background:none;border:1px solid var(--bd);color:var(--tx)}
+#th{background:none;border:0;color:var(--tx);border-radius:999px;padding:.2rem .6rem}
+.dock{position:fixed;right:1rem;bottom:1rem;z-index:9;display:flex;gap:.2rem;padding:.3rem;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--bd);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.dock{flex-wrap:wrap;justify-content:flex-end;max-width:min(92vw,430px);border-radius:22px!important}.gk{display:contents}.gk[hidden]{display:none}
+@font-face{font-family:Aurebesh;src:url("fonts/aurebesh.woff2") format("woff2");font-display:swap}
+[data-skin=sw] h1,[data-skin=sw] h2,[data-skin=sw] nav a,[data-skin=sw] .role{font-family:Aurebesh,system-ui,sans-serif}
+.lb{background:none;border:0;color:var(--mu);padding:.25rem .65rem;border-radius:999px;font-size:.8rem}.lb:hover{color:var(--tx)}.lb.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+section{max-width:960px;margin:auto;padding:3.5rem 1.2rem}
+h2{font-size:1.6rem;margin:0 0 1.2rem}h2::before{content:"// ";color:var(--ac)}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:.3rem 0;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:1.2rem ui-monospace,Menlo,Consolas,monospace;color:var(--mu);min-height:1.8em}
+.role::after{content:"▌";animation:b 1s steps(2) infinite;color:var(--ac)}@keyframes b{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1rem;text-align:center}
+.stat b{display:block;font-size:2rem;color:var(--ac)}.stat span{color:var(--mu);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:.3rem .9rem;font-size:.85rem}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.35rem .8rem;font-size:.9rem;transition:.2s}
+.tag:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 6px 18px rgba(76,201,240,.18)}
+.tl{border-left:2px solid var(--bd);padding-left:1.2rem;display:grid;gap:1rem}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:.9rem 1.1rem;position:relative}
+details::before{content:"";position:absolute;left:-1.7rem;top:1.2rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--ac)}
+summary{cursor:pointer;font-weight:600}summary small{display:block;color:var(--mu);font-weight:400}
+details ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--mu)}
+.term{background:#05080f;color:#c8f7c5;border:1px solid var(--bd);border-radius:14px;font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+.term .bar{background:#1a2138;padding:.4rem .8rem;color:#93a0c4;font-size:.8rem}
+#out{padding:.8rem;height:260px;overflow:auto;white-space:pre-wrap}
+.in{display:flex;gap:.5rem;padding:0 .8rem .8rem}.in input{flex:1;background:none;border:0;color:#fff;font:inherit;outline:0}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.1rem}.box h3{margin:0 0 .6rem}
+.box label{display:block;font-size:.88rem;color:var(--mu);margin-top:.5rem}.box input[type=range]{width:100%}
+.box input[type=text]{width:100%;padding:.5rem;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.meter{height:10px;border-radius:99px;background:var(--bd);overflow:hidden;margin:.6rem 0}.meter i{display:block;height:100%;width:0;transition:.3s}
+footer{text-align:center;color:var(--mu);padding:2rem;font-size:.85rem}
+.rv{opacity:0;transform:translateY(16px);transition:.6s}.rv.v{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><b>AH</b><a href="#skills">Skills</a><a href="#exp">Experiencia</a><a href="#edu">Educación</a><a href="#lab">Lab</a><a href="#term">Terminal</a></nav>
+<div class="dock" role="group" aria-label="Language and theme"><button class="lb" data-l="es">ES</button><button class="lb" data-l="en">EN</button><button class="lb" data-l="de">DE</button><button class="lb" data-l="pt">PT</button><button class="lb" data-l="ja">日本語</button><button class="lb" id="gt" aria-label="Geek">⚡</button><span class="gk" hidden><button class="lb" data-l="leet">1337</button><button class="lb" data-l="tlh">🖖 tlhIngan</button><button class="lb" data-l="elf">🧝 Elvish</button><button class="lb" data-l="sw">✦ Star Wars</button></span><button id="th" aria-label="Theme">◐</button></div>
+
+<section class="hero">
+<p class="role" id="role" aria-live="polite"></p>
+<h1>Alexis Hurtado</h1>
+<p style="max-width:60ch;color:var(--mu)">Ingeniero Informático con experiencia en soporte e infraestructura TI, ciberseguridad (ISO 27001) y docencia en educación superior. Me gusta ordenar sistemas, procesos y equipos para que funcionen bien.</p>
+<p><a class="btn" href="#term">Probar la terminal</a> <a class="btn o" href="https://www.linkedin.com/in/alexishurtado" target="_blank" rel="noopener">LinkedIn</a></p>
+</section>
+
+<section><div class="stats">
+<div class="stat rv"><b data-n="9">0</b><span>años en TI</span></div>
+<div class="stat rv"><b data-n="4">0</b><span>instituciones donde he hecho docencia o asesoría</span></div>
+<div class="stat rv"><b data-n="2">0</b><span>normas ISO aplicadas</span></div>
+<div class="stat rv"><b data-n="5">0</b><span>organizaciones donde he trabajado en TI y gestión</span></div>
+</div></section>
+
+<section id="skills"><h2>Skills</h2>
+<div class="chips" id="sf"></div><div class="tags" id="st"></div></section>
+
+<section id="exp"><h2>Experiencia</h2>
+<div class="chips" id="ef"></div><div class="tl" id="et"></div></section>
+
+<section id="edu"><h2>Educación</h2><div class="tl" id="ed"></div></section>
+
+<section id="lab"><h2>Laboratorio</h2>
+<p style="color:var(--mu);margin-top:-.6rem">Dos mini-herramientas hechas con JavaScript puro. Todo corre en tu navegador; no se envía nada.</p>
+<div class="lab">
+<div class="box"><h3>Matriz de riesgo</h3>
+<label>Probabilidad: <b id="pv">3</b><input type="range" id="pr" min="1" max="5" value="3"></label>
+<label>Impacto: <b id="iv">3</b><input type="range" id="im" min="1" max="5" value="3"></label>
+<div class="meter"><i id="rm"></i></div><div id="rt"></div></div>
+<div class="box"><h3>Fortaleza de contraseña</h3>
+<input type="text" id="pw" placeholder="Escribe una contraseña de prueba" autocomplete="off" aria-label="Contraseña de prueba">
+<div class="meter"><i id="pm"></i></div><div id="pt" style="color:var(--mu)">Escribe algo para evaluar.</div></div>
+</div></section>
+
+<section id="term"><h2>Terminal</h2>
+<div class="term"><div class="bar">alexis@portafolio ~ escribe <b>help</b></div>
+<div id="out" role="log"></div>
+<div class="in"><span>$</span><input id="cmd" autocomplete="off" aria-label="Comando"></div></div></section>
+
+<section><h2>Sobre este sitio</h2>
+<p style="color:var(--mu)">Un solo archivo HTML, CSS y JavaScript puro. Sin frameworks ni dependencias. Tema claro/oscuro, diseño responsivo, filtros dinámicos, animaciones que respetan prefers-reduced-motion y una terminal interactiva. Por privacidad, no publico correo, teléfono ni datos personales: el contacto es por LinkedIn.</p></section>
+
+<footer>© <span id="y"></span> Alexis Hurtado · Hecho con HTML, CSS y JS</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+// i18n
+let lang="es";const X={en:{},de:{},pt:{},ja:{"Experiencia":"経歴","Educación":"学歴","Ingeniero Informático con experiencia en soporte e infraestructura TI, ciberseguridad (ISO 27001) y docencia en educación superior. Me gusta ordenar sistemas, procesos y equipos para que funcionen bien.":"ITサポート・インフラ、サイバーセキュリティ（ISO 27001）、高等教育での教育経験を持つ情報工学エンジニアです。システム、プロセス、チームを整えて、うまく機能させることが好きです。","Probar la terminal":"ターミナルを試す","años en TI":"年のIT経験","instituciones donde he hecho docencia o asesoría":"教育・助言を行った機関","normas ISO aplicadas":"適用したISO規格","organizaciones donde he trabajado en TI y gestión":"ITとマネジメントで勤務した組織","Laboratorio":"ラボ","Dos mini-herramientas hechas con JavaScript puro. Todo corre en tu navegador; no se envía nada.":"純粋なJavaScriptで作った2つのミニツール。すべてブラウザ内で動作し、何も送信されません。","Matriz de riesgo":"リスクマトリクス","Probabilidad:":"発生確率：","Impacto:":"影響度：","Fortaleza de contraseña":"パスワード強度","Escribe una contraseña de prueba":"テスト用パスワードを入力","Escribe algo para evaluar.":"入力すると評価されます。","alexis@portafolio ~ escribe":"alexis@portafolio ~ 入力：","Sobre este sitio":"このサイトについて","Un solo archivo HTML, CSS y JavaScript puro. Sin frameworks ni dependencias. Tema claro/oscuro, diseño responsivo, filtros dinámicos, animaciones que respetan prefers-reduced-motion y una terminal interactiva. Por privacidad, no publico correo, teléfono ni datos personales: el contacto es por LinkedIn.":"純粋なHTML・CSS・JavaScriptの単一ファイル。フレームワークや依存関係はありません。ライト/ダークテーマ、レスポンシブデザイン、動的フィルター、prefers-reduced-motionを尊重するアニメーション、インタラクティブなターミナルを備えています。プライバシーのため個人情報は公開していません。連絡はLinkedInからお願いします。","Hecho con HTML, CSS y JS":"HTML・CSS・JSで制作","Todos":"すべて","Infraestructura":"インフラ","Seguridad":"セキュリティ","Gestión":"マネジメント","Datos":"データ","TI":"IT","Docencia":"教育","Bajo":"低","Medio":"中","Alto":"高","Crítico":"重大","Puntaje":"スコア","de":"/","Nivel":"レベル","Muy débil":"非常に弱い","Débil":"弱い","Aceptable":"普通","Fuerte":"強い","bits de entropía (estimación simple)":"ビットのエントロピー（簡易推定）","Soporte TI N1/N2":"ITサポート L1/L2","Gestión de incidencias":"インシデント管理","Administración de sistemas":"システム管理","Redes y conectividad":"ネットワークと接続","Fibra óptica y satelital":"光ファイバーと衛星通信","Gestión de activos TI":"ITアセット管理","ISO 9001 (auditor interno)":"ISO 9001（内部監査員）","Análisis de riesgos":"リスク分析","Ethical Hacking (fundamentos)":"ホワイトハッキング（基礎）","Gestión de proyectos":"プロジェクト管理","Mejora continua":"継続的改善","Coordinación de equipos":"チーム調整","Análisis de datos operacionales":"運用データ分析","Reportería":"レポーティング","Analista de Control de Gestión Operacional":"運用管理コントロール・アナリスト","Administrador de Sistemas":"システム管理者","Profesor Académico":"講師","Asesor experto y asesor docente":"専門アドバイザー・教育アドバイザー","Encargado de Informática":"情報システム責任者","Soporte TI Nivel 1":"ITサポート レベル1","2021–hoy":"2021年〜現在","Reportes operativos para el cliente minero.":"鉱山のクライアント向けの運用レポート作成。","Optimización de recorridos con análisis de datos.":"データ分析による運行ルートの最適化。","Continuidad operativa y soporte TI en faenas mineras.":"鉱山現場での運用継続とITサポート。","Implementación de normativas ISO 27001 y liderazgo del área bajo ISO 9001.":"ISO 27001の規定を導入し、ISO 9001に基づき部門を統括。","ITO en infraestructura de redes.":"ネットワークインフラの現場技術監督（ITO）。","Ciberseguridad, Scrum, gestión de proyectos y análisis de riesgos.":"サイバーセキュリティ、スクラム、プロジェクト管理、リスク分析。","Computación básica y ofimática.":"コンピュータ基礎とオフィスソフト。","Construcción de asignatura de marco legal en ciberseguridad.":"サイバーセキュリティの法的枠組みに関する科目の作成。","Apoyo a la gestión docente en recursos digitales.":"デジタル教材を用いた教育運営の支援。","Infraestructura, contingencia y continuidad de servicios.":"インフラ、緊急対応、サービス継続性。","Comité de Seguridad (ISO 27001 e ISO 9001).":"セキュリティ委員会（ISO 27001・ISO 9001）。","Conectividad satelital y fibra óptica en escuelas rurales.":"農村部の学校における衛星通信と光ファイバー接続。","Proyectos de tecnología en el aula.":"教室でのテクノロジー活用プロジェクト。","Ingeniero Informático, mención Telecomunicaciones":"情報工学エンジニア（通信専攻）","Diplomado en Ciberseguridad":"サイバーセキュリティ ディプロマ","Auditoría Interna ISO 9001:2015":"ISO 9001:2015 内部監査","Ingeniero Informático":"情報工学エンジニア","Infraestructura y soporte TI":"ITインフラ・サポート","Ciberseguridad":"サイバーセキュリティ","Docente en educación superior":"高等教育の講師","Comandos":"コマンド","Ingeniero Informático. TI, infraestructura, ciberseguridad y docencia.":"情報工学エンジニア。IT、インフラ、サイバーセキュリティ、教育。","Tema cambiado.":"テーマを変更しました。","Buen intento. 😄":"いい試み！😄","Abriendo el laboratorio...":"ラボを開いています...","Bienvenido. Escribe 'help' para ver los comandos.":"ようこそ。「help」と入力するとコマンド一覧が表示されます。","Comando no encontrado":"コマンドが見つかりません"},tlh:{"Bienvenido. Escribe 'help' para ver los comandos.": "Qapla'! Type 'help' to see the commands."},elf:{"Bienvenido. Escribe 'help' para ver los comandos.": "Mae govannen! Type 'help' to see the commands."},sw:{"Bienvenido. Escribe 'help' para ver los comandos.": "May the Force be with you. Type 'help' to see the commands."}};
+JSON.parse(`[["Experiencia","Experience","Erfahrung","Experiência"],["Educación","Education","Ausbildung","Formação"],["Ingeniero Informático con experiencia en soporte e infraestructura TI, ciberseguridad (ISO 27001) y docencia en educación superior. Me gusta ordenar sistemas, procesos y equipos para que funcionen bien.","Computer engineer with experience in IT support and infrastructure, cybersecurity (ISO 27001) and higher-education teaching. I like organizing systems, processes and teams so they work well.","Informatikingenieur mit Erfahrung in IT-Support und Infrastruktur, Cybersicherheit (ISO 27001) und Hochschullehre. Ich bringe gern Ordnung in Systeme, Prozesse und Teams, damit sie gut funktionieren.","Engenheiro de computação com experiência em suporte e infraestrutura de TI, cibersegurança (ISO 27001) e docência no ensino superior. Gosto de organizar sistemas, processos e equipes para que funcionem bem."],["Probar la terminal","Try the terminal","Terminal ausprobieren","Experimentar o terminal"],["años en TI","years in IT","Jahre in der IT","anos em TI"],["instituciones donde he hecho docencia o asesoría","institutions where I have taught or advised","Institutionen, an denen ich gelehrt oder beraten habe","instituições onde atuei como docente ou assessor"],["normas ISO aplicadas","ISO standards applied","angewandte ISO-Normen",""],["organizaciones donde he trabajado en TI y gestión","organizations where I have worked in IT and management","Organisationen, in denen ich in IT und Management gearbeitet habe","organizações onde trabalhei em TI e gestão"],["Laboratorio","Lab","Labor","Laboratório"],["Dos mini-herramientas hechas con JavaScript puro. Todo corre en tu navegador; no se envía nada.","Two mini tools built with plain JavaScript. Everything runs in your browser; nothing is sent.","Zwei Mini-Tools in reinem JavaScript. Alles läuft im Browser; nichts wird gesendet.","Duas mini-ferramentas feitas com JavaScript puro. Tudo roda no seu navegador; nada é enviado."],["Matriz de riesgo","Risk matrix","Risikomatrix","Matriz de risco"],["Probabilidad:","Probability:","Wahrscheinlichkeit:","Probabilidade:"],["Impacto:","Impact:","Auswirkung:",""],["Fortaleza de contraseña","Password strength","Passwortstärke","Força da senha"],["Escribe una contraseña de prueba","Type a test password","Testpasswort eingeben","Digite uma senha de teste"],["Escribe algo para evaluar.","Type something to evaluate.","Gib etwas zur Bewertung ein.","Digite algo para avaliar."],["alexis@portafolio ~ escribe","alexis@portafolio ~ type","alexis@portafolio ~ tippe","alexis@portafolio ~ digite"],["Sobre este sitio","About this site","Über diese Seite","Sobre este site"],["Un solo archivo HTML, CSS y JavaScript puro. Sin frameworks ni dependencias. Tema claro/oscuro, diseño responsivo, filtros dinámicos, animaciones que respetan prefers-reduced-motion y una terminal interactiva. Por privacidad, no publico correo, teléfono ni datos personales: el contacto es por LinkedIn.","A single file of plain HTML, CSS and JavaScript. No frameworks or dependencies. Light/dark theme, responsive design, dynamic filters, animations that respect prefers-reduced-motion and an interactive terminal. For privacy, I do not publish my email, phone or personal data: contact is via LinkedIn.","Eine einzige Datei mit reinem HTML, CSS und JavaScript. Keine Frameworks oder Abhängigkeiten. Helles/dunkles Theme, responsives Design, dynamische Filter, Animationen, die prefers-reduced-motion respektieren, und ein interaktives Terminal. Aus Datenschutzgründen veröffentliche ich keine E-Mail, Telefonnummer oder persönlichen Daten: Kontakt über LinkedIn.","Um único arquivo com HTML, CSS e JavaScript puro. Sem frameworks nem dependências. Tema claro/escuro, design responsivo, filtros dinâmicos, animações que respeitam prefers-reduced-motion e um terminal interativo. Por privacidade, não publico e-mail, telefone nem dados pessoais: o contato é pelo LinkedIn."],["Hecho con HTML, CSS y JS","Built with HTML, CSS and JS","Erstellt mit HTML, CSS und JS","Feito com HTML, CSS e JS"],["Todos","All","Alle",""],["Infraestructura","Infrastructure","Infrastruktur","Infraestrutura"],["Seguridad","Security","Sicherheit","Segurança"],["Gestión","Management","Management","Gestão"],["Datos","Data","Daten","Dados"],["TI","IT","IT",""],["Docencia","Teaching","Lehre","Docência"],["Bajo","Low","Niedrig","Baixo"],["Medio","Medium","Mittel","Médio"],["Alto","High","Hoch",""],["Crítico","Critical","Kritisch",""],["Puntaje","Score","Punktzahl","Pontuação"],["de","of","von",""],["Nivel","Level","Stufe","Nível"],["Muy débil","Very weak","Sehr schwach","Muito fraca"],["Débil","Weak","Schwach","Fraca"],["Aceptable","Fair","Akzeptabel","Aceitável"],["Fuerte","Strong","Stark","Forte"],["bits de entropía (estimación simple)","bits of entropy (rough estimate)","Bit Entropie (grobe Schätzung)","bits de entropia (estimativa simples)"],["Soporte TI N1/N2","IT Support L1/L2","IT-Support L1/L2","Suporte de TI N1/N2"],["Gestión de incidencias","Incident management","Störungsmanagement","Gestão de incidentes"],["Administración de sistemas","Systems administration","Systemadministration","Administração de sistemas"],["Redes y conectividad","Networking & connectivity","Netzwerke und Konnektivität","Redes e conectividade"],["Fibra óptica y satelital","Fiber optic & satellite","Glasfaser und Satellit","Fibra óptica e satélite"],["Gestión de activos TI","IT asset management","IT-Asset-Management","Gestão de ativos de TI"],["ISO 9001 (auditor interno)","ISO 9001 (internal auditor)","ISO 9001 (interner Auditor)",""],["Análisis de riesgos","Risk analysis","Risikoanalyse","Análise de riscos"],["Ethical Hacking (fundamentos)","Ethical Hacking (fundamentals)","Ethical Hacking (Grundlagen)",""],["Gestión de proyectos","Project management","Projektmanagement","Gestão de projetos"],["Mejora continua","Continuous improvement","Kontinuierliche Verbesserung","Melhoria contínua"],["Coordinación de equipos","Team coordination","Teamkoordination","Coordenação de equipes"],["Análisis de datos operacionales","Operational data analysis","Analyse operativer Daten","Análise de dados operacionais"],["Reportería","Reporting","Berichtswesen","Relatórios"],["Analista de Control de Gestión Operacional","Operational Management Control Analyst","Analyst für operatives Controlling","Analista de Controle de Gestão Operacional"],["Administrador de Sistemas","Systems Administrator","Systemadministrator",""],["Profesor Académico","Academic Lecturer","Hochschuldozent","Professor Acadêmico"],["Asesor experto y asesor docente","Expert and teaching advisor","Fach- und Lehrberater","Assessor especialista e docente"],["Encargado de Informática","IT Manager","IT-Verantwortlicher","Responsável de Informática"],["Soporte TI Nivel 1","IT Support Level 1","IT-Support Stufe 1","Suporte de TI Nível 1"],["2021–hoy","2021–today","2021–heute","2021–hoje"],["Reportes operativos para el cliente minero.","Operational reports for the mining client.","Operative Berichte für den Bergbaukunden.","Relatórios operacionais para o cliente de mineração."],["Optimización de recorridos con análisis de datos.","Route optimization through data analysis.","Routenoptimierung durch Datenanalyse.","Otimização de rotas com análise de dados."],["Continuidad operativa y soporte TI en faenas mineras.","Operational continuity and IT support at mining sites.","Betriebskontinuität und IT-Support auf Bergbaustandorten.","Continuidade operacional e suporte de TI em operações de mineração."],["Implementación de normativas ISO 27001 y liderazgo del área bajo ISO 9001.","Implemented ISO 27001 policies and led the area under ISO 9001.","Umsetzung von ISO-27001-Richtlinien und Leitung des Bereichs nach ISO 9001.","Implementação de normas ISO 27001 e liderança da área sob a ISO 9001."],["ITO en infraestructura de redes.","Technical site inspector (ITO) for network infrastructure.","Bauaufsicht (ITO) für Netzwerkinfrastruktur.","Inspeção técnica de obra (ITO) em infraestrutura de redes."],["Ciberseguridad, Scrum, gestión de proyectos y análisis de riesgos.","Cybersecurity, Scrum, project management and risk analysis.","Cybersicherheit, Scrum, Projektmanagement und Risikoanalyse.","Cibersegurança, Scrum, gestão de projetos e análise de riscos."],["Computación básica y ofimática.","Basic computing and office software.","Computergrundlagen und Büroanwendungen.","Computação básica e ofimática."],["Construcción de asignatura de marco legal en ciberseguridad.","Development of a cybersecurity legal-framework course.","Erstellung eines Kurses zum Rechtsrahmen der Cybersicherheit.","Elaboração de disciplina sobre marco legal em cibersegurança."],["Apoyo a la gestión docente en recursos digitales.","Support for teaching management with digital resources.","Unterstützung der Lehrorganisation mit digitalen Ressourcen.","Apoio à gestão docente em recursos digitais."],["Infraestructura, contingencia y continuidad de servicios.","Infrastructure, contingency and service continuity.","Infrastruktur, Notfallmanagement und Servicekontinuität.","Infraestrutura, contingência e continuidade de serviços."],["Comité de Seguridad (ISO 27001 e ISO 9001).","Security Committee (ISO 27001 and ISO 9001).","Sicherheitsausschuss (ISO 27001 und ISO 9001).","Comitê de Segurança (ISO 27001 e ISO 9001)."],["Conectividad satelital y fibra óptica en escuelas rurales.","Satellite and fiber-optic connectivity in rural schools.","Satelliten- und Glasfaserverbindung in ländlichen Schulen.","Conectividade via satélite e fibra óptica em escolas rurais."],["Proyectos de tecnología en el aula.","Technology projects in the classroom.","Technologieprojekte im Unterricht.","Projetos de tecnologia em sala de aula."],["Ingeniero Informático, mención Telecomunicaciones","Computer Engineer, Telecommunications specialization","Informatikingenieur, Schwerpunkt Telekommunikation","Engenheiro de Computação, menção em Telecomunicações"],["Diplomado en Ciberseguridad","Diploma in Cybersecurity","Diplom in Cybersicherheit","Diplomado em Cibersegurança"],["Auditoría Interna ISO 9001:2015","Internal Audit ISO 9001:2015","Interne Auditierung ISO 9001:2015",""],["Ingeniero Informático","Computer Engineer","Informatikingenieur","Engenheiro de Computação"],["Infraestructura y soporte TI","IT infrastructure & support","IT-Infrastruktur und Support","Infraestrutura e suporte de TI"],["Ciberseguridad","Cybersecurity","Cybersicherheit","Cibersegurança"],["Docente en educación superior","Higher-education lecturer","Dozent im Hochschulbereich","Docente no ensino superior"],["Comandos","Commands","Befehle",""],["Ingeniero Informático. TI, infraestructura, ciberseguridad y docencia.","Computer engineer. IT, infrastructure, cybersecurity and teaching.","Informatikingenieur. IT, Infrastruktur, Cybersicherheit und Lehre.","Engenheiro de computação. TI, infraestrutura, cibersegurança e docência."],["Tema cambiado.","Theme changed.","Design geändert.","Tema alterado."],["Buen intento. 😄","Nice try. 😄","Netter Versuch. 😄","Boa tentativa. 😄"],["Abriendo el laboratorio...","Opening the lab...","Labor wird geöffnet...","Abrindo o laboratório..."],["Bienvenido. Escribe 'help' para ver los comandos.","Welcome. Type 'help' to see the commands.","Willkommen. Tippe 'help' für die Befehle.","Bem-vindo. Digite 'help' para ver os comandos."],["Comando no encontrado","Command not found","Befehl nicht gefunden","Comando não encontrado"]]`).forEach(r=>["en","de","pt"].forEach((l,i)=>{if(r[i+1])X[l][r[0]]=r[i+1]}));
+const FB={leet:"en",tlh:"en",elf:"en",sw:"en"};
+function tl(l,k){const t=X[l]&&X[l][k];if(t)return t;if(FB[l])return tl(FB[l],k);return k.includes(" · ")?k.split(" · ").map(x=>tl(l,x)).join(" · "):k}
+function leet(t){return t.replace(/[A-Za-zÀ-ÿ]+/g,w=>w.length>1&&w==w.toUpperCase()?w:w.replace(/[aeiostAEIOST]/g,c=>({a:4,e:3,i:1,o:0,s:5,t:7})[c.toLowerCase()]))}
+function tr(k){const t=tl(lang,k);return lang=="leet"?leet(t):t}
+const SK={tlh:["#ff4040","#a30000"],elf:["#7fd18b","#d4af37"],sw:["#ffe81f","#4bd5ee"]};
+const O=new WeakMap();
+function walk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest("#rt,#pt,#out,#role,#st,#et,#ed,#sf,#ef,#y,script,style"))continue;if(!O.has(n))O.set(n,n.nodeValue);const o=O.get(n),k=o.trim();if(k)n.nodeValue=o.replace(k,tr(k))}}
+function setLang(l){lang=l;document.documentElement.lang=l=="ja"?"ja":["es","de","pt"].includes(l)?l:"en";R.dataset.skin=l;const c=SK[l];if(c){R.style.setProperty("--ac",c[0]);R.style.setProperty("--ac2",c[1])}else{R.style.removeProperty("--ac");R.style.removeProperty("--ac2")}if(["leet","tlh","elf","sw"].includes(l))document.querySelector(".gk").hidden=false;document.querySelectorAll(".lb").forEach(b=>b.classList.toggle("on",b.dataset.l==l));try{localStorage.setItem("l",l)}catch(e){}
+document.querySelectorAll(".chip").forEach(b=>b.textContent=tr(b.dataset.k));skills();exp();edu();walk();
+$("#pw").placeholder=tr("Escribe una contraseña de prueba");riesgo();$("#pw").dispatchEvent(new Event("input"));term()}
+
+const S=[["Soporte TI N1/N2","inf"],["Gestión de incidencias","inf"],["Administración de sistemas","inf"],["Redes y conectividad","inf"],["Fibra óptica y satelital","inf"],["Gestión de activos TI","inf"],["ISO 27001 / 27002","seg"],["ISO 9001 (auditor interno)","seg"],["Análisis de riesgos","seg"],["Ethical Hacking (fundamentos)","seg"],["Scrum","ges"],["Gestión de proyectos","ges"],["Mejora continua","ges"],["Coordinación de equipos","ges"],["Análisis de datos operacionales","dat"],["Reportería","dat"],["Microsoft Office","dat"],["HTML5","web"],["CSS3","web"],["JavaScript","web"]];
+const SC={all:"Todos",inf:"Infraestructura",seg:"Seguridad",ges:"Gestión",dat:"Datos",web:"Web"};
+const E=[
+{t:"Analista de Control de Gestión Operacional",o:"Buses Hualpén · Anglo American",d:"2025",c:"ges",b:["Reportes operativos para el cliente minero.","Optimización de recorridos con análisis de datos."]},
+{t:"Administrador de Sistemas",o:"Soldesp S.A.",d:"2023–2024",c:"ti",b:["Continuidad operativa y soporte TI en faenas mineras.","Implementación de normativas ISO 27001 y liderazgo del área bajo ISO 9001.","ITO en infraestructura de redes."]},
+{t:"Profesor Académico",o:"IP Diego Portales · CFT PUCV",d:"2021–hoy",c:"doc",b:["Ciberseguridad, Scrum, gestión de proyectos y análisis de riesgos.","Computación básica y ofimática."]},
+{t:"Asesor experto y asesor docente",o:"IACC · Municipalidad de Quillota (RedQ)",d:"2022–2023",c:"doc",b:["Construcción de asignatura de marco legal en ciberseguridad.","Apoyo a la gestión docente en recursos digitales."]},
+{t:"Encargado de Informática",o:"DAEM La Calera",d:"2021–2022",c:"ti",b:["Infraestructura, contingencia y continuidad de servicios.","Comité de Seguridad (ISO 27001 e ISO 9001)."]},
+{t:"Soporte TI Nivel 1",o:"DAEM La Calera",d:"2016–2020",c:"ti",b:["Conectividad satelital y fibra óptica en escuelas rurales.","Proyectos de tecnología en el aula."]}];
+const EC={all:"Todos",ti:"TI",doc:"Docencia",ges:"Gestión"};
+const D=[["Ingeniero Informático, mención Telecomunicaciones","IP Los Lagos · 2014–2017"],["Diplomado en Ciberseguridad","IACC · 2019"],["Auditoría Interna ISO 9001:2015","Universidad de Chile · 2022"]];
+
+function chips(box,map,cb){const el=$(box);Object.entries(map).forEach(([k,v],i)=>{const b=document.createElement("button");b.className="chip"+(i?"":" on");b.dataset.k=v;b.textContent=tr(v);b.onclick=()=>{el.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(k)};el.append(b)})}
+let sf="all",ef="all";function skills(f=sf){sf=f;$("#st").replaceChildren(...S.filter(s=>f=="all"||s[1]==f).map(s=>{const d=document.createElement("span");d.className="tag";d.textContent=tr(s[0]);return d}))}
+function exp(f=ef){ef=f;$("#et").replaceChildren(...E.filter(e=>f=="all"||e.c==f).map(e=>{const d=document.createElement("details"),s=document.createElement("summary"),m=document.createElement("small"),u=document.createElement("ul");s.append(tr(e.t));m.textContent=tr(e.o+" · "+e.d);s.append(m);e.b.forEach(x=>{const l=document.createElement("li");l.textContent=tr(x);u.append(l)});d.append(s,u);return d}))}
+chips("#sf",SC,skills);chips("#ef",EC,exp);skills();exp();
+function edu(){$("#ed").replaceChildren(...D.map(x=>{const d=document.createElement("details");d.open=true;const s=document.createElement("summary"),m=document.createElement("small");s.append(tr(x[0]));m.textContent=tr(x[1]);s.append(m);d.append(s);return d}))}edu();
+$("#y").textContent=new Date().getFullYear();
+
+// lab: riesgo
+function riesgo(){const a=+$("#pr").value,b=+$("#im").value,v=a*b;$("#pv").textContent=a;$("#iv").textContent=b;
+const L=v<=4?["Bajo","#2ecc71"]:v<=9?["Medio","#f1c40f"]:v<=16?["Alto","#e67e22"]:["Crítico","#e74c3c"];
+$("#rm").style.width=v*4+"%";$("#rm").style.background=L[1];$("#rt").textContent=tr("Puntaje")+" "+v+" "+tr("de")+" 25 · "+tr("Nivel")+" "+tr(L[0])}
+$("#pr").oninput=$("#im").oninput=riesgo;riesgo();
+// lab: contraseña
+$("#pw").oninput=e=>{const x=e.target.value;let c=0;if(/[a-z]/.test(x))c+=26;if(/[A-Z]/.test(x))c+=26;if(/\d/.test(x))c+=10;if(/[^\w]/.test(x))c+=32;
+const bits=x?Math.round(x.length*Math.log2(c||1)):0;const L=bits<28?["Muy débil","#e74c3c"]:bits<45?["Débil","#e67e22"]:bits<65?["Aceptable","#f1c40f"]:["Fuerte","#2ecc71"];
+$("#pm").style.width=Math.min(100,bits)+"%";$("#pm").style.background=L[1];$("#pt").textContent=x?tr(L[0])+" · ~"+bits+" "+tr("bits de entropía (estimación simple)"):tr("Escribe algo para evaluar.")};
+
+// tema
+const R=document.documentElement;
+try{const t=localStorage.getItem("t");if(t)R.dataset.theme=t;else if(matchMedia("(prefers-color-scheme:light)").matches)R.dataset.theme="light"}catch(e){}
+function tema(){R.dataset.theme=R.dataset.theme=="light"?"dark":"light";try{localStorage.setItem("t",R.dataset.theme)}catch(e){}}
+$("#th").onclick=tema;
+
+// typing
+const roles=["Ingeniero Informático","Infraestructura y soporte TI","Ciberseguridad · ISO 27001","Docente en educación superior"];
+let ri=0,ci=0,del=false;
+(function type(){const w=tr(roles[ri]);$("#role").textContent=w.slice(0,ci);ci+=del?-1:1;let t=del?35:70;
+if(!del&&ci>w.length){del=true;t=1400}else if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;t=300}setTimeout(type,t)})();
+
+// reveal + contadores
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("v");const b=e.target.querySelector("b");if(b){const n=+b.dataset.n;let i=0;const id=setInterval(()=>{b.textContent=++i+(n>5?"+":"");if(i>=n)clearInterval(id)},90)}io.unobserve(e.target)}),{threshold:.3});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+
+// terminal
+const NM={es:["about","skills","experiencia","educacion","docencia","lab","contacto","tema","clear"],en:["about","skills","experience","education","teaching","lab","contact","theme","clear"],de:["about","skills","erfahrung","ausbildung","lehre","lab","kontakt","thema","clear"],pt:["about","skills","experiencia","formacao","docencia","lab","contato","tema","clear"]};
+NM.ja=NM.leet=NM.tlh=NM.elf=NM.sw=NM.en;const AL={};Object.values(NM).forEach(a=>a.forEach((n,i)=>AL[n]=NM.es[i]));
+const out=$("#out"),inp=$("#cmd");let H=[],wel=true;
+function term(){out.textContent="";if(wel)say(tr("Bienvenido. Escribe 'help' para ver los comandos."));H.forEach(h=>{say(h.e);const x=h.g();if(x)say(x)})}
+const say=t=>{out.textContent+=t+"\n";out.scrollTop=out.scrollHeight};
+const C={
+help:()=>tr("Comandos")+": "+NM[lang].join(", "),
+about:()=>tr("Ingeniero Informático. TI, infraestructura, ciberseguridad y docencia."),
+skills:()=>S.map(s=>"· "+tr(s[0])).join("\n"),
+experiencia:()=>E.map(e=>tr(e.d)+"  "+tr(e.t)+" @ "+e.o).join("\n"),
+educacion:()=>D.map(x=>"· "+tr(x[0])+" ("+x[1]+")").join("\n"),
+docencia:()=>E.filter(e=>e.c=="doc").map(e=>"· "+tr(e.t)+" @ "+e.o).join("\n"),
+contacto:()=>"LinkedIn: linkedin.com/in/alexishurtado",
+tema:()=>{tema();return tr("Tema cambiado.")},
+clear:()=>{out.textContent="";return ""},
+sudo:()=>tr("Buen intento. 😄"),
+lab:()=>{location.hash="#lab";return tr("Abriendo el laboratorio...")}};
+inp.addEventListener("keydown",e=>{if(e.key!="Enter")return;const v=inp.value.trim().toLowerCase();inp.value="";if(!v)return;const w=v.split(" ")[0],c=AL[w]||w;
+if(c=="clear"){H=[];wel=false;term();return}
+const f=C[c];let g;
+if(!f)g=()=>tr("Comando no encontrado")+": "+v;
+else if(c=="tema"||c=="lab"){f();const k=c=="tema"?"Tema cambiado.":"Abriendo el laboratorio...";g=()=>tr(k)}
+else g=f;
+H.push({e:"$ "+v,g});term()});
+const nl=(navigator.language||"es").slice(0,2);let L0=["en","de","pt"].includes(nl)?nl:"es";
+try{L0=localStorage.getItem("l")||L0}catch(e){}
+document.querySelectorAll(".lb[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));$("#gt").onclick=()=>{const g=document.querySelector(".gk");g.hidden=!g.hidden};setLang(L0);
+</script>
+</body>
+</html>
